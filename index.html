@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Ticket - André Rieu Christmas Concert</title>
+    
+    <!-- Google Fonts - Improved typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel+Decorative:wght@400;700&family=Montserrat:wght@300;400;500&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold-primary: #C9A227;
+            --gold-light: #E8D5A3;
+            --gold-bright: #FFD700;
+            --midnight-blue: #0A1628;
+            --deep-blue: #152238;
+            --ice-white: #F0F8FF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(ellipse at top, #1a2a4a 0%, #0a1628 50%, #050d18 100%);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Stars Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Snowfall */
+        .snowfall {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.6);
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+            animation: snowfall linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes snowfall {
+            0% { opacity: 0; transform: translateY(-10px) translateX(0) rotate(0deg); }
+            10% { opacity: 1; }
+            90% { opacity: 0.6; }
+            100% { opacity: 0; transform: translateY(100vh) translateX(20px) rotate(180deg); }
+        }
+
+        .snowflake:nth-child(1) { left: 3%; animation-duration: 10s; animation-delay: 0s; font-size: 0.6rem; }
+        .snowflake:nth-child(2) { left: 10%; animation-duration: 14s; animation-delay: 1s; font-size: 0.8rem; }
+        .snowflake:nth-child(3) { left: 18%; animation-duration: 11s; animation-delay: 3s; font-size: 0.5rem; }
+        .snowflake:nth-child(4) { left: 27%; animation-duration: 16s; animation-delay: 0.5s; font-size: 0.7rem; }
+        .snowflake:nth-child(5) { left: 35%; animation-duration: 12s; animation-delay: 2s; font-size: 0.9rem; }
+        .snowflake:nth-child(6) { left: 43%; animation-duration: 13s; animation-delay: 4s; font-size: 0.6rem; }
+        .snowflake:nth-child(7) { left: 52%; animation-duration: 9s; animation-delay: 1.5s; font-size: 0.8rem; }
+        .snowflake:nth-child(8) { left: 60%; animation-duration: 15s; animation-delay: 3.5s; font-size: 0.5rem; }
+        .snowflake:nth-child(9) { left: 68%; animation-duration: 11s; animation-delay: 0.8s; font-size: 0.7rem; }
+        .snowflake:nth-child(10) { left: 77%; animation-duration: 14s; animation-delay: 2.5s; font-size: 0.6rem; }
+        .snowflake:nth-child(11) { left: 85%; animation-duration: 10s; animation-delay: 5s; font-size: 0.9rem; }
+        .snowflake:nth-child(12) { left: 93%; animation-duration: 13s; animation-delay: 1.2s; font-size: 0.5rem; }
+
+        /* Card Container */
+        .card-scene {
+            perspective: 1500px;
+            z-index: 10;
+        }
+
+        .card {
+            width: 480px;
+            height: 660px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        /* Card Faces */
+        .card-face {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.4),
+                0 0 60px rgba(201, 162, 39, 0.15);
+            -webkit-transform: translate3d(0, 0, 0);
+            transform: translate3d(0, 0, 0);
+        }
+
+        .card:hover .card-face {
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.5),
+                0 0 80px rgba(201, 162, 39, 0.25);
+        }
+
+        /* FRONT FACE */
+        .card-front {
+            background: linear-gradient(180deg, #152238 0%, #0A1628 60%, #050d18 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 35px 30px;
+            z-index: 2;
+        }
+
+        .art-deco-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+
+        .art-deco-border::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 1px solid var(--gold-primary);
+            border-radius: 10px;
+        }
+
+        .art-deco-border::after {
+            content: '';
+            position: absolute;
+            top: 22px;
+            left: 22px;
+            right: 22px;
+            bottom: 22px;
+            border: 1px solid rgba(201, 162, 39, 0.4);
+            border-radius: 6px;
+        }
+
+        .deco-corner {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+        }
+
+        .deco-corner svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .deco-tl { top: 28px; left: 28px; }
+        .deco-tr { top: 28px; right: 28px; transform: scaleX(-1); }
+        .deco-bl { bottom: 28px; left: 28px; transform: scaleY(-1); }
+        .deco-br { bottom: 28px; right: 28px; transform: scale(-1, -1); }
+
+        .front-header {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .front-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 300;
+            letter-spacing: 6px;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        /* Improved Title Typography - Cinzel Decorative */
+        .front-title {
+            font-family: 'Cinzel Decorative', 'Cinzel', serif;
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            text-shadow: 
+                0 0 30px rgba(255, 215, 0, 0.5),
+                0 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 3px;
+            line-height: 1.3;
+        }
+
+        .front-content {
+            text-align: center;
+            z-index: 2;
+            padding: 0 25px;
+        }
+
+        .front-text {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.2rem;
+            line-height: 2;
+            color: var(--ice-white);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .front-text p {
+            margin-bottom: 18px;
+        }
+
+        .front-text p:last-child {
+            margin-bottom: 0;
+            color: var(--gold-light);
+            font-weight: 500;
+            font-style: normal;
+        }
+
+        .divider {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            margin: 25px auto;
+        }
+
+        /* Enhanced Glowing Click Hint */
+        .click-hint {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--gold-bright);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            z-index: 2;
+            animation: glowPulse 2s ease-in-out infinite;
+            text-shadow: 
+                0 0 10px rgba(255, 215, 0, 0.8),
+                0 0 20px rgba(255, 215, 0, 0.6),
+                0 0 30px rgba(255, 215, 0, 0.4),
+                0 0 40px rgba(201, 162, 39, 0.3);
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { 
+                opacity: 0.7;
+                text-shadow: 
+                    0 0 10px rgba(255, 215, 0, 0.6),
+                    0 0 20px rgba(255, 215, 0, 0.4),
+                    0 0 30px rgba(255, 215, 0, 0.2);
+            }
+            50% { 
+                opacity: 1;
+                text-shadow: 
+                    0 0 15px rgba(255, 215, 0, 1),
+                    0 0 30px rgba(255, 215, 0, 0.8),
+                    0 0 45px rgba(255, 215, 0, 0.6),
+                    0 0 60px rgba(201, 162, 39, 0.4);
+            }
+        }
+
+        /* BACK FACE */
+        .card-back {
+            background: linear-gradient(180deg, #0f1e36 0%, #0A1628 50%, #050d18 100%);
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 30px 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-back .art-deco-border::before {
+            border-color: var(--gold-bright);
+        }
+
+        /* Ticket Header */
+        .ticket-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .ticket-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 8px;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        /* Improved Back Title Typography */
+        .ticket-title {
+            font-family: 'Cinzel Decorative', 'Cinzel', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            text-shadow: 
+                0 0 40px rgba(255, 215, 0, 0.6), 
+                0 2px 10px rgba(0,0,0,0.5);
+            letter-spacing: 4px;
+        }
+
+        /* Ticket Card */
+        .ticket-card {
+            background: rgba(10, 22, 40, 0.55);
+            border: 1px solid rgba(201, 162, 39, 0.35);
+            border-radius: 12px;
+            padding: 25px 30px;
+            width: 94%;
+            z-index: 2;
+            position: relative;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .ticket-card::before,
+        .ticket-card::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: rgba(10, 22, 40, 0.7);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 1px solid rgba(201, 162, 39, 0.3);
+        }
+
+        .ticket-card::before {
+            left: -9px;
+        }
+
+        .ticket-card::after {
+            right: -9px;
+        }
+
+        .ticket-valid {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: var(--gold-bright);
+            margin-bottom: 18px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(201, 162, 39, 0.4);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .ticket-row {
+            display: flex;
+            margin-bottom: 12px;
+            align-items: flex-start;
+        }
+
+        .ticket-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .ticket-label-small {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            width: 90px;
+            flex-shrink: 0;
+            padding-top: 3px;
+        }
+
+        .ticket-value {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.05rem;
+            color: var(--ice-white);
+            flex: 1;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.5);
+        }
+
+        .ticket-value .highlight {
+            color: var(--gold-light);
+        }
+
+        .dress-code-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(201, 162, 39, 0.4);
+            text-align: center;
+        }
+
+        .dress-code-section .ticket-label-small {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .dress-code-section .ticket-value {
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--gold-light);
+        }
+
+        /* Handwritten Message */
+        .handwritten-message {
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--gold-light);
+            text-align: center;
+            z-index: 2;
+            line-height: 1.5;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            transform: rotate(-2deg);
+            margin-top: 10px;
+        }
+
+        .handwritten-message .signature {
+            display: block;
+            margin-top: 5px;
+            font-size: 1.8rem;
+            color: var(--gold-bright);
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 520px) {
+            .card {
+                width: 340px;
+                height: 520px;
+            }
+
+            .card-front {
+                padding: 25px 20px;
+            }
+
+            .front-title {
+                font-size: 1.6rem;
+            }
+
+            .front-text {
+                font-size: 1rem;
+                line-height: 1.8;
+            }
+
+            .ticket-title {
+                font-size: 1.7rem;
+            }
+
+            .ticket-card {
+                padding: 18px 20px;
+            }
+
+            .handwritten-message {
+                font-size: 1.3rem;
+            }
+
+            .handwritten-message .signature {
+                font-size: 1.5rem;
+            }
+
+            .deco-corner {
+                width: 35px;
+                height: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Snowfall -->
+    <div class="snowfall">
+        <div class="snowflake">✦</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">✧</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">✦</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">✧</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">✦</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">✧</div>
+        <div class="snowflake">❆</div>
+    </div>
+
+    <!-- Card -->
+    <div class="card-scene">
+        <div class="card" id="flipCard">
+            
+            <!-- FRONT -->
+            <div class="card-face card-front">
+                <div class="art-deco-border"></div>
+                
+                <div class="deco-corner deco-tl">
+                    <svg viewBox="0 0 50 50" fill="none" stroke="#C9A227" stroke-width="1.5">
+                        <path d="M5 5 L5 25 M5 5 L25 5"/>
+                        <path d="M10 10 L10 20 M10 10 L20 10"/>
+                        <circle cx="5" cy="5" r="2" fill="#C9A227"/>
+                    </svg>
+                </div>
+                <div class="deco-corner deco-tr">
+                    <svg viewBox="0 0 50 50" fill="none" stroke="#C9A227" stroke-width="1.5">
+                        <path d="M5 5 L5 25 M5 5 L25 5"/>
+                        <path d="M10 10 L10 20 M10 10 L20 10"/>
+                        <circle cx="5" cy="5" r="2" fill="#C9A227"/>
+                    </svg>
+                </div>
+                <div class="deco-corner deco-bl">
+                    <svg viewBox="0 0 50 50" fill="none" stroke="#C9A227" stroke-width="1.5">
+                        <path d="M5 5 L5 25 M5 5 L25 5"/>
+                        <path d="M10 10 L10 20 M10 10 L20 10"/>
+                        <circle cx="5" cy="5" r="2" fill="#C9A227"/>
+                    </svg>
+                </div>
+                <div class="deco-corner deco-br">
+                    <svg viewBox="0 0 50 50" fill="none" stroke="#C9A227" stroke-width="1.5">
+                        <path d="M5 5 L5 25 M5 5 L25 5"/>
+                        <path d="M10 10 L10 20 M10 10 L20 10"/>
+                        <circle cx="5" cy="5" r="2" fill="#C9A227"/>
+                    </svg>
+                </div>
+
+                <div class="front-header">
+                    <p class="front-subtitle">Una invitación especial</p>
+                    <h1 class="front-title">Un Secreto Musical</h1>
+                </div>
+
+                <div class="front-content">
+                    <div class="divider"></div>
+                    <div class="front-text">
+                        <p>Nuestro próximo gran viaje a Ámsterdam guarda un secreto que late al ritmo de un vals.</p>
+                        <p>El momento exacto en que las luces se enciendan y la nieve comience a brillar dependerá de un encuentro mágico, una cita llena de ilusión que transformará nuestro invierno en un recuerdo eterno.</p>
+                        <p>Un escenario nos espera, donde la música nos hará soñar y el corazón no dejará de bailar.</p>
+                    </div>
+                    <div class="divider"></div>
+                </div>
+
+                <span class="click-hint">✦ Pulsa para revelar ✦</span>
+            </div>
+
+            <!-- BACK -->
+            <div class="card-face card-back">
+                <div class="art-deco-border"></div>
+                
+                <div class="deco-corner deco-tl">
+                    <svg viewBox="0 0 50 50" fill="none" stroke="#FFD700" stroke-width="1.5">
+                        <path d="M5 5 L5 25 M5 5 L25 5"/>
+                        <path d="M10 10 L10 20 M10 10 L20 10"/>
+                        <circle cx="5" cy="5" r="2" fill="#FFD700"/>
+                    </svg>
+                </div>
+                <div class="deco-corner deco-tr">
+                    <svg viewBox="0 0 50 50" fill="none" stroke="#FFD700" stroke-width="1.5">
+                        <path d="M5 5 L5 25 M5 5 L25 5"/>
+                        <path d="M10 10 L10 20 M10 10 L20 10"/>
+                        <circle cx="5" cy="5" r="2" fill="#FFD700"/>
+                    </svg>
+                </div>
+                <div class="deco-corner deco-bl">
+                    <svg viewBox="0 0 50 50" fill="none" stroke="#FFD700" stroke-width="1.5">
+                        <path d="M5 5 L5 25 M5 5 L25 5"/>
+                        <path d="M10 10 L10 20 M10 10 L20 10"/>
+                        <circle cx="5" cy="5" r="2" fill="#FFD700"/>
+                    </svg>
+                </div>
+                <div class="deco-corner deco-br">
+                    <svg viewBox="0 0 50 50" fill="none" stroke="#FFD700" stroke-width="1.5">
+                        <path d="M5 5 L5 25 M5 5 L25 5"/>
+                        <path d="M10 10 L10 20 M10 10 L20 10"/>
+                        <circle cx="5" cy="5" r="2" fill="#FFD700"/>
+                    </svg>
+                </div>
+
+                <!-- Header -->
+                <div class="ticket-header">
+                    <span class="ticket-label">Admisión exclusiva</span>
+                    <h2 class="ticket-title">Ticket Dorado</h2>
+                </div>
+
+                <!-- Ticket Details -->
+                <div class="ticket-card">
+                    <div class="ticket-valid">✦ TICKET VÁLIDO: UNA EXPERIENCIA INOLVIDABLE ✦</div>
+                    
+                    <div class="ticket-row">
+                        <span class="ticket-label-small">Evento</span>
+                        <span class="ticket-value">Concierto de Navidad con <span class="highlight">André Rieu</span></span>
+                    </div>
+                    
+                    <div class="ticket-row">
+                        <span class="ticket-label-small">Anfitrión</span>
+                        <span class="ticket-value">El <span class="highlight">"Rey del Vals"</span> & Orquesta Johann Strauss</span>
+                    </div>
+                    
+                    <div class="ticket-row">
+                        <span class="ticket-label-small">Fecha</span>
+                        <span class="ticket-value">Diciembre de 2026</span>
+                    </div>
+                    
+                    <div class="ticket-row">
+                        <span class="ticket-label-small">Lugar</span>
+                        <span class="ticket-value">MECC Maastricht, <span class="highlight">Países Bajos</span></span>
+                    </div>
+                    
+                    <div class="dress-code-section">
+                        <span class="ticket-label-small">Código de Vestimenta</span>
+                        <span class="ticket-value">Sonrisas, elegancia y espíritu navideño</span>
+                    </div>
+                </div>
+
+                <!-- Handwritten Message -->
+                <div class="handwritten-message">
+                    Con mucho cariño.
+                    <span class="signature">Te quiero, Ramón ♥</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate Stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 2 + 1 + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            star.style.animationDelay = Math.random() * 5 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Card Flip
+        const card = document.getElementById('flipCard');
+        
+        card.addEventListener('click', function() {
+            this.classList.toggle('flipped');
+        });
+        
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', 'Tarjeta interactiva. Pulsa para voltear.');
+        
+        card.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.classList.toggle('flipped');
+            }
+        });
+    </script>
+</body>
+</html>
